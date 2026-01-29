@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Choose Login Type{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <h1>Login to BLOOD</h1>
+    <p class="subtitle">Choose your role to continue</p>
+
+    <div class="auth-options">
+        <div class="auth-card">
+            <div class="role-icon donor-icon">🩸</div>
+            <h2>Login as Donor</h2>
+            <p>Access your donor account to view requests and manage donations.</p>
+            <a href="{{ url_for('login', user_type='donor') }}" class="btn btn-primary">Login as Donor</a>
+        </div>
+
+        <div class="auth-card">
+            <div class="role-icon requestor-icon">👥</div>
+            <h2>Login as Requestor</h2>
+            <p>Access your requestor account to create and track blood requests.</p>
+            <a href="{{ url_for('login', user_type='requestor') }}" class="btn btn-primary">Login as Requestor</a>
+        </div>
+    </div>
+
+    <div class="auth-footer">
+        <p>Don't have an account? <a href="{{ url_for('register_type') }}">Register here</a></p>
+    </div>
+</div>
+{% endblock %}

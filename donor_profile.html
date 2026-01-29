@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Donor Profile - {{ donor.name }}{% endblock %}
+
+{% block content %}
+<div class="donor-profile-container">
+    <div class="profile-header">
+        <h1>{{ donor.name }}</h1>
+        <span class="blood-group-large">{{ donor.blood_group }}</span>
+    </div>
+
+    <div class="profile-info">
+        <div class="info-card">
+            <h3>Donor Information</h3>
+            <p><strong>Email:</strong> {{ donor.email }}</p>
+            <p><strong>Donor ID:</strong> <code>{{ donor.id }}</code></p>
+            <p><strong>Blood Group:</strong> {{ donor.blood_group }}</p>
+            <p><strong>Status:</strong> <span class="status-badge active">Active</span></p>
+        </div>
+
+        <div class="info-card">
+            <h3>Donation Statistics</h3>
+            <p><strong>Total Donations:</strong> {{ history|length }}</p>
+        </div>
+    </div>
+
+    <!-- Donation History -->
+    <section class="donation-history">
+        <h2>📜 Donation History</h2>
+        
+        {% if history %}
+            <div class="history-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Blood Group</th>
+                            <th>Requestor Email</th>
+                            <th>Date & Time</th>
+                            <th>Request ID</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for entry in history %}
+                            <tr>
+                                <td><strong>{{ entry.blood_group }}</strong></td>
+                                <td>{{ entry.requestor_email }}</td>
+                                <td>{{ entry.date_time }}</td>
+                                <td><code>{{ entry.request_id }}</code></td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <p>This donor has not made any donations yet.</p>
+            </div>
+        {% endif %}
+    </section>
+
+    <div class="back-button">
+        <a href="{{ url_for('view_donors') }}" class="btn btn-primary">Back to Donors List</a>
+    </div>
+</div>
+{% endblock %}

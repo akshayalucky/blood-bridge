@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - BLOOD{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="dashboard-header">
+        <h1>Welcome, {{ session.get('user_name') }}!</h1>
+        <p class="blood-group-badge">{{ session.get('user_blood_group') }}</p>
+    </div>
+
+    {% if session.get('user_role') == 'donor' %}
+        <!-- DONOR DASHBOARD -->
+        <div class="dashboard-content">
+            <!-- Available Requests Section -->
+            <section class="dashboard-section">
+                <h2>🩸 Blood Requests for You</h2>
+                <p class="ai-label">AI Recommended - Compatible with your blood group</p>
+                
+                {% if compatible_requests %}
+                    <div class="requests-grid">
+                        {% for req in compatible_requests %}
+                            <div class="request-card">
+                                <div class="request-header">
+                                    <span class="blood-group">{{ req.blood_group }}</span>
+                                    <span class="status requested">{{ req.status }}</span>
+                                </div>
+                                <div class="request-details">
+                                    <p><strong>Units Needed:</strong> {{ req.units }}</p>
+                                    <p><strong>Request ID:</strong> <code>{{ req.id }}</code></p>
+                                    <p><strong>Requestor:</strong> {{ req.requestor_email }}</p>
+                                    <p><strong>Requested:</strong> {{ req.timestamp }}</p>
+                                </div>
+                                <form method="GET" action="{{ url_for('accept_donation', request_id=req.id) }}">
+                                    <button type="submit" class="btn btn-donate">Accept Donation</button>
+                                </form>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="empty-state">
+                        <p>No compatible blood requests available at the moment.</p>
+                    </div>
+                {% endif %}
+            </section>
+
+            <!-- Accepted Donations Section -->
+            <section class="dashboard-section">
+                <h2>✅ My Accepted Donations</h2>
+                
+                {% if donated %}
+                    <div class="donations-grid">
+                        {% for donation in donated %}
+                            <div class="donation-card">
+                                <div class="donation-header">
+                                    <span class="blood-group">{{ donation.blood_group }}</span>
+                                    <span class="status confirmed">{{ donation.status }}</span>
+                                </div>
+                                <div class="donation-details">
+                                    <p><strong>Requestor:</strong> {{ donation.requestor_email }}</p>
+                                    <p><strong>Units:</strong> {{ donation.units }}</p>
+                                    <p><strong>Date & Time:</strong> {{ donation.timestamp }}</p>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="empty-state">
+                        <p>You haven't accepted any donations yet.</p>
+                    </div>
+                {% endif %}
+            </section>
+
+            <!-- Donation History Section -->
+            <section class="dashboard-section">
+                <h2>📜 Donation History</h2>
+                
+                {% if donation_history %}
+                    <div class="history-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Blood Group</th>
+                                    <th>Requestor Email</th>
+                                    <th>Date & Time</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for history in donation_history %}
+                                    <tr>
+                                        <td><strong>{{ history.blood_group }}</strong></td>
+                                        <td>{{ history.requestor_email }}</td>
+                                        <td>{{ history.date_time }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="empty-state">
+                        <p>Your donation history is empty.</p>
+                    </div>
+                {% endif %}
+            </section>
+        </div>
+
+    {% else %}
+        <!-- REQUESTOR DASHBOARD -->
+        <div class="dashboard-content">
+            <!-- Create Request Button -->
+            <div class="action-buttons">
+                <a href="{{ url_for('create_request') }}" class="btn btn-primary btn-lg">+ Create Blood Request</a>
+                <a href="{{ url_for('view_donors') }}" class="btn btn-secondary btn-lg">View Compatible Donors</a>
+            </div>
+
+            <!-- My Requests Section -->
+            <section class="dashboard-section">
+                <h2>🩸 My Blood Requests</h2>
+                
+                {% if my_requests %}
+                    <div class="requests-grid">
+                        {% for req in my_requests %}
+                            <div class="request-card">
+                                <div class="request-header">
+                                    <span class="blood-group">{{ req.blood_group }}</span>
+                                    {% if req.status == 'Requested' %}
+                                        <span class="status requested">Pending</span>
+                                    {% elif req.status == 'Confirmed' %}
+                                        <span class="status confirmed">CONFIRMED</span>
+                                    {% endif %}
+                                </div>
+                                <div class="request-details">
+                                    <p><strong>Units Needed:</strong> {{ req.units }}</p>
+                                    <p><strong>Request ID:</strong> <code>{{ req.id }}</code></p>
+                                    <p><strong>Created:</strong> {{ req.timestamp }}</p>
+                                    
+                                    {% if req.status == 'Confirmed' %}
+                                        <p><strong>Donor:</strong> {{ req.donor_email }}</p>
+                                    {% endif %}
+                                </div>
+                                
+                                <!-- Compatible Donors for This Request -->
+                                {% if compatible_donors_map[req.id] %}
+                                    <div class="compatible-donors">
+                                        <p class="ai-label">🤖 AI Recommended Compatible Donors ({{ compatible_donors_map[req.id]|length }})</p>
+                                        <div class="donor-list">
+                                            {% for donor in compatible_donors_map[req.id] %}
+                                                <a href="{{ url_for('donor_profile', donor_email=donor.email) }}" class="donor-link">
+                                                    {{ donor.name }} ({{ donor.blood_group }})
+                                                </a>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="empty-state">
+                        <p>You haven't created any blood requests yet.</p>
+                        <a href="{{ url_for('create_request') }}" class="btn btn-primary">Create Your First Request</a>
+                    </div>
+                {% endif %}
+            </section>
+        </div>
+
+    {% endif %}
+</div>
+{% endblock %}

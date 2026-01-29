@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Confirm Donation{% endblock %}
+
+{% block content %}
+<div class="confirmation-container">
+    <h1>Confirm Blood Donation</h1>
+    
+    <div class="confirmation-card">
+        <div class="confirmation-header">
+            <h2>Are you ready to donate?</h2>
+        </div>
+
+        <div class="request-summary">
+            <h3>Donation Details</h3>
+            
+            <div class="detail-row">
+                <span class="detail-label">Blood Group Needed:</span>
+                <span class="detail-value blood-group">{{ request.blood_group }}</span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Units Needed:</span>
+                <span class="detail-value">{{ request.units }} unit(s)</span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Requestor Email:</span>
+                <span class="detail-value">{{ request.requestor_email }}</span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Request ID:</span>
+                <span class="detail-value code">{{ request.id }}</span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Your Blood Group:</span>
+                <span class="detail-value blood-group">{{ session.get('user_blood_group') }}</span>
+            </div>
+
+            <div class="compatibility-check">
+                <p class="success">✅ Your blood group is compatible with this request</p>
+            </div>
+        </div>
+
+        <div class="confirmation-message">
+            <p>
+                By confirming this donation, you agree to donate blood to the requestor. 
+                Your donation will be recorded in your donation history.
+            </p>
+        </div>
+
+        <form method="POST" class="confirmation-form">
+            <input type="hidden" name="request_id" value="{{ request.id }}">
+            <button type="submit" class="btn btn-success btn-lg">✅ Confirm Donation</button>
+        </form>
+
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary btn-lg">Cancel</a>
+    </div>
+</div>
+{% endblock %}

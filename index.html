@@ -1,0 +1,196 @@
+{% extends "base.html" %}
+
+{% block title %}Home - BLOOD Blood Bank Application{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <div class="hero-content">
+        <h1>🩸 BLOOD</h1>
+        <h2>Blood Bank Application</h2>
+        <p class="tagline-large">"Save Lives. Donate Blood."</p>
+        
+        <p class="intro-text">
+            Welcome to BLOOD, a modern blood bank management system powered by AI-driven 
+            blood compatibility matching. Connect donors with those in need through intelligent, 
+            medically-safe transfusion matching.
+        </p>
+
+        <div class="hero-buttons">
+            {% if not session.get('user_email') %}
+                <a href="{{ url_for('register_type') }}" class="btn btn-primary">Register Now</a>
+                <a href="{{ url_for('login_type') }}" class="btn btn-secondary">Login</a>
+            {% else %}
+                <a href="{{ url_for('dashboard') }}" class="btn btn-primary">Go to Dashboard</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<section class="features">
+    <h2>Key Features</h2>
+    <div class="feature-grid">
+        <div class="feature-card">
+            <div class="feature-icon">👥</div>
+            <h3>Dual Role System</h3>
+            <p>Register as a Donor or Requestor with unique IDs and role-specific features.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🩸</div>
+            <h3>Blood Compatibility</h3>
+            <p>AI-powered engine automatically matches donors with compatible blood requests.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Real-Time Tracking</h3>
+            <p>Track blood requests and donation status with live updates on your dashboard.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🔒</div>
+            <h3>Secure & Private</h3>
+            <p>Your medical data is secure with encrypted passwords and session management.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>Fast Matching</h3>
+            <p>Instantly find compatible donors or requests using medical transfusion rules.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📜</div>
+            <h3>Donation History</h3>
+            <p>Complete donation history tracking with dates, blood groups, and requestor info.</p>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="how-it-works">
+    <h2>How It Works</h2>
+    
+    <div class="roles-container">
+        <!-- Donor Flow -->
+        <div class="role-section">
+            <h3>For Donors</h3>
+            <div class="steps">
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <p><strong>Register</strong><br>Create an account with your blood group</p>
+                </div>
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <p><strong>Login</strong><br>Access your donor dashboard</p>
+                </div>
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <p><strong>View Requests</strong><br>See compatible blood requests (AI-filtered)</p>
+                </div>
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <p><strong>Donate</strong><br>Accept a request and help save lives</p>
+                </div>
+                <div class="step">
+                    <span class="step-number">5</span>
+                    <p><strong>Track History</strong><br>View your complete donation history</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Requestor Flow -->
+        <div class="role-section">
+            <h3>For Requestors</h3>
+            <div class="steps">
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <p><strong>Register</strong><br>Create an account with your blood group</p>
+                </div>
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <p><strong>Login</strong><br>Access your requestor dashboard</p>
+                </div>
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <p><strong>Create Request</strong><br>Specify blood group and units needed</p>
+                </div>
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <p><strong>Find Donors</strong><br>View AI-recommended compatible donors</p>
+                </div>
+                <div class="step">
+                    <span class="step-number">5</span>
+                    <p><strong>Confirm</strong><br>Track donation status in real-time</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- AI Engine Section -->
+<section class="ai-engine">
+    <h2>🤖 Blood Compatibility AI Engine</h2>
+    <p class="ai-description">
+        Our intelligent AI engine uses advanced blood compatibility rules to ensure safe and 
+        accurate matching between donors and requestors. All decisions are based on medically 
+        proven transfusion compatibility standards.
+    </p>
+    
+    <div class="compatibility-table">
+        <h3>Blood Type Compatibility Reference</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Your Blood Type</th>
+                    <th>Can Receive From</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>O+</td>
+                    <td>O+, O-</td>
+                </tr>
+                <tr>
+                    <td>O-</td>
+                    <td>O-</td>
+                </tr>
+                <tr>
+                    <td>A+</td>
+                    <td>A+, A-, O+, O-</td>
+                </tr>
+                <tr>
+                    <td>A-</td>
+                    <td>A-, O-</td>
+                </tr>
+                <tr>
+                    <td>B+</td>
+                    <td>B+, B-, O+, O-</td>
+                </tr>
+                <tr>
+                    <td>B-</td>
+                    <td>B-, O-</td>
+                </tr>
+                <tr>
+                    <td>AB+</td>
+                    <td>All types (AB+, AB-, A+, A-, B+, B-, O+, O-)</td>
+                </tr>
+                <tr>
+                    <td>AB-</td>
+                    <td>AB-, A-, B-, O-</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="cta">
+    <h2>Ready to Save Lives?</h2>
+    <p>Join our community of blood donors and requestors today.</p>
+    {% if not session.get('user_email') %}
+        <a href="{{ url_for('register_type') }}" class="btn btn-large">Get Started</a>
+    {% endif %}
+</section>
+{% endblock %}

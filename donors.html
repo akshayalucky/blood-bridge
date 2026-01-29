@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Compatible Donors{% endblock %}
+
+{% block content %}
+<div class="donors-container">
+    <h1>Compatible Donors</h1>
+    <p class="subtitle">🤖 {{ ai_label }}</p>
+    <p class="info-text">
+        Showing all donors with blood types compatible with your blood group 
+        <strong>({{ session.get('user_blood_group') }})</strong>
+    </p>
+
+    {% if compatible_donors %}
+        <div class="donors-grid">
+            {% for donor in compatible_donors %}
+                <div class="donor-card">
+                    <div class="donor-header">
+                        <h3>{{ donor.name }}</h3>
+                        <span class="blood-group">{{ donor.blood_group }}</span>
+                    </div>
+                    <div class="donor-info">
+                        <p><strong>Email:</strong> {{ donor.email }}</p>
+                        <p><strong>Donor ID:</strong> <code>{{ donor.id }}</code></p>
+                        <p><strong>Status:</strong> <span class="status-badge">Active</span></p>
+                    </div>
+                    <div class="donor-actions">
+                        <a href="{{ url_for('donor_profile', donor_email=donor.email) }}" class="btn btn-secondary">View Profile & History</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <p>No compatible donors found at the moment.</p>
+            <p>Compatible donors for {{ session.get('user_blood_group') }} blood group:</p>
+            <ul>
+                <li>Your own blood group</li>
+                <li>Specific compatible blood groups based on transfusion rules</li>
+            </ul>
+        </div>
+    {% endif %}
+
+    <div class="back-button">
+        <a href="{{ url_for('dashboard') }}" class="btn btn-primary">Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}

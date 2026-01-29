@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Choose Registration Type{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <h1>Register to BLOOD</h1>
+    <p class="subtitle">Choose your role to continue</p>
+
+    <div class="auth-options">
+        <div class="auth-card">
+            <div class="role-icon donor-icon">🩸</div>
+            <h2>Register as Donor</h2>
+            <p>Help save lives by donating blood to those in need.</p>
+            <ul class="benefits">
+                <li>View blood requests compatible with your blood type</li>
+                <li>Track your donation history</li>
+                <li>Contribute to the community</li>
+            </ul>
+            <a href="{{ url_for('register', user_type='donor') }}" class="btn btn-primary">Register as Donor</a>
+        </div>
+
+        <div class="auth-card">
+            <div class="role-icon requestor-icon">👥</div>
+            <h2>Register as Requestor</h2>
+            <p>Request blood when you or a loved one needs it.</p>
+            <ul class="benefits">
+                <li>Create blood requests for your needs</li>
+                <li>Connect with AI-matched compatible donors</li>
+                <li>Track request status in real-time</li>
+            </ul>
+            <a href="{{ url_for('register', user_type='requestor') }}" class="btn btn-primary">Register as Requestor</a>
+        </div>
+    </div>
+
+    <div class="auth-footer">
+        <p>Already have an account? <a href="{{ url_for('login_type') }}">Login here</a></p>
+    </div>
+</div>
+{% endblock %}
